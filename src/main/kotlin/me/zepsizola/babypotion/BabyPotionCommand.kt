@@ -36,9 +36,11 @@ class BabyPotionCommand : CommandExecutor {
 			return true
 		}
 
-		// Give the potion to the target player
-		targetPlayer.inventory.addItem(generatePotion())
-		sender.sendMessage("${targetPlayer.name} has been given a Baby Potion.")
+		// Give the potion on the target player's scheduler, since on Folia only their region may modify their inventory
+		targetPlayer.scheduler.run(BabyPotion.INSTANCE, {
+			targetPlayer.inventory.addItem(generatePotion())
+			sender.sendMessage("${targetPlayer.name} has been given a Baby Potion.")
+		}, null)
 		return true
 	}
 
